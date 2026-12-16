@@ -1,0 +1,182 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Mail, MapPin, CheckCircle2 } from "lucide-react";
+import { PERSONAL_INFO } from "@/data/portfolio";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
+export function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [subject, setSubject] = useState("General Inquiry");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+    setSubmitted(true);
+    setName("");
+    setEmail("");
+    setPhone("");
+    setMessage("");
+  };
+
+  return (
+    <section
+      id="contact"
+      className="scroll-mt-20 bg-[#0b0b0f] py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <SectionHeading
+            title="Contact Me"
+            description="Reach out using the form below or update the placeholder contact details in src/data/portfolio.ts."
+          />
+
+          {/* 2-Column Form Layout (matching template) */}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input
+                type="text"
+                required
+                aria-label="Name"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (submitted) setSubmitted(false);
+                }}
+                placeholder="Name"
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+              />
+              <input
+                type="email"
+                required
+                aria-label="Email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (submitted) setSubmitted(false);
+                }}
+                placeholder="Email"
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+              />
+              <input
+                type="text"
+                aria-label="Phone Number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Phone Number (Optional)"
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+              />
+              <select
+                aria-label="Topic"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-zinc-300 transition-colors focus:border-purple-500 focus:outline-none"
+              >
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Project Collaboration">
+                  Project Collaboration
+                </option>
+                <option value="Internship / Opportunity">
+                  Internship / Opportunity
+                </option>
+              </select>
+            </div>
+
+            <textarea
+              rows={5}
+              required
+              aria-label="Project Details or Message"
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (submitted) setSubmitted(false);
+              }}
+              placeholder="Write your message..."
+              className="w-full resize-none rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <span className="text-xs text-zinc-500">
+                Frontend demo form — connect an API route or email service.
+              </span>
+              <button
+                type="submit"
+                className="rounded-lg border border-white/20 bg-transparent px-8 py-2.5 text-sm font-semibold text-white transition-colors hover:border-purple-500 hover:bg-purple-600"
+              >
+                Send
+              </button>
+            </div>
+
+            {submitted ? (
+              <div
+                role="status"
+                className="flex items-center gap-2.5 rounded-xl border border-purple-500/30 bg-purple-500/10 px-4 py-3 text-sm text-purple-200"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-purple-400" />
+                <span>
+                  Message captured in preview mode. Connect a backend endpoint
+                  to deliver emails.
+                </span>
+              </div>
+            ) : null}
+          </form>
+
+          {/* Compact Placeholder Contact Strip */}
+          <div className="mt-10 grid gap-4 rounded-xl border border-white/10 bg-[#14141c] p-5 text-xs sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex items-center gap-2.5 text-zinc-400">
+              <Mail className="h-4 w-4 shrink-0 text-purple-400" />
+              <span className="truncate">{PERSONAL_INFO.emailPlaceholder}</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-zinc-400">
+              <GithubIcon className="h-4 w-4 shrink-0 text-purple-400" />
+              <span className="truncate">{PERSONAL_INFO.githubPlaceholder}</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-zinc-400">
+              <LinkedinIcon className="h-4 w-4 shrink-0 text-purple-400" />
+              <span className="truncate">
+                {PERSONAL_INFO.linkedinPlaceholder}
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5 text-zinc-400">
+              <MapPin className="h-4 w-4 shrink-0 text-purple-400" />
+              <span className="truncate">
+                {PERSONAL_INFO.locationPlaceholder}
+              </span>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

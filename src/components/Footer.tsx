@@ -1,0 +1,75 @@
+"use client";
+
+import { ArrowUp, Mail, MapPin, FileText } from "lucide-react";
+import { NAV_ITEMS, PERSONAL_INFO } from "@/data/portfolio";
+
+interface FooterProps {
+  onOpenResume: () => void;
+}
+
+export function Footer({ onOpenResume }: FooterProps) {
+  return (
+    <footer className="mt-auto border-t border-white/10 bg-[#08080c]">
+      <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6 lg:px-8">
+        {/* Centered Logo */}
+        <a
+          href="#home"
+          className="inline-flex items-center gap-2 text-lg font-bold text-purple-400"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-500/40 bg-purple-500/15 font-mono text-sm font-bold text-purple-300">
+            KT
+          </span>
+          <span className="text-white">{PERSONAL_INFO.name}</span>
+        </a>
+
+        {/* Centered Navigation Links */}
+        <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-xs font-medium text-zinc-400 transition-colors hover:text-purple-400 sm:text-sm"
+            >
+              {item.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 transition-colors hover:text-purple-200 sm:text-sm"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Resume (PDF)
+          </button>
+        </div>
+
+        {/* Contact Summary Row */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400">
+          <span className="inline-flex items-center gap-2">
+            <Mail className="h-3.5 w-3.5 text-purple-400" />
+            {PERSONAL_INFO.emailPlaceholder}
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <MapPin className="h-3.5 w-3.5 text-purple-400" />
+            {PERSONAL_INFO.locationPlaceholder}
+          </span>
+        </div>
+
+        {/* Bottom Copyright & Back to Top */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+          <p className="text-xs text-zinc-500">
+            &copy; 2026 {PERSONAL_INFO.name} &middot; {PERSONAL_INFO.university}
+          </p>
+
+          <a
+            href="#home"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-purple-500/40 hover:text-white"
+          >
+            Back to top
+            <ArrowUp className="h-3.5 w-3.5 text-purple-400" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
