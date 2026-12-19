@@ -72,9 +72,10 @@ export function Hero() {
                 {hasResume && PERSONAL_INFO.resumePdfUrl ? (
                   <a
                     href={PERSONAL_INFO.resumePdfUrl}
-                    download
-                    aria-label="Download Resume PDF"
-                    title="Download Resume (PDF)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open Resume PDF"
+                    title="Open Resume (PDF)"
                     className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#15151d] text-zinc-300 transition-colors hover:border-purple-500/60 hover:text-purple-300"
                   >
                     <FileText className="h-4 w-4" />
@@ -103,7 +104,7 @@ export function Hero() {
                 {hasResume && PERSONAL_INFO.resumePdfUrl ? (
                   <a
                     href={PERSONAL_INFO.resumePdfUrl}
-                    download
+                    download="Karthik-Talluri-CV.pdf"
                     className="rounded-lg border border-white/20 bg-transparent px-7 py-3 text-sm font-semibold text-zinc-200 transition-all hover:-translate-y-0.5 hover:border-purple-500/60 hover:text-white"
                   >
                     Download CV

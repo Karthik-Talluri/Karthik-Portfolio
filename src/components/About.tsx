@@ -93,7 +93,7 @@ export function About() {
                 {hasResume && PERSONAL_INFO.resumePdfUrl ? (
                   <a
                     href={PERSONAL_INFO.resumePdfUrl}
-                    download
+                    download="Karthik-Talluri-CV.pdf"
                     className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-600/25 transition-all hover:-translate-y-0.5 hover:bg-purple-500"
                   >
                     <Download className="h-4 w-4" />

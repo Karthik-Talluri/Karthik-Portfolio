@@ -34,7 +34,7 @@ export function Footer() {
           {hasResume && PERSONAL_INFO.resumePdfUrl ? (
             <a
               href={PERSONAL_INFO.resumePdfUrl}
-              download
+              download="Karthik-Talluri-CV.pdf"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 transition-colors hover:text-purple-200 sm:text-sm"
             >
               <FileText className="h-3.5 w-3.5" />

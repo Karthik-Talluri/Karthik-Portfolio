@@ -63,7 +63,8 @@ export function Navbar() {
           {hasResume && PERSONAL_INFO.resumePdfUrl ? (
             <a
               href={PERSONAL_INFO.resumePdfUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-lg border border-white/15 px-3.5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-purple-500/50 hover:text-white"
             >
               Resume
@@ -116,11 +117,12 @@ export function Navbar() {
               {hasResume && PERSONAL_INFO.resumePdfUrl ? (
                 <a
                   href={PERSONAL_INFO.resumePdfUrl}
-                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={handleNavClick}
                   className="flex-1 rounded-lg border border-white/15 px-4 py-2.5 text-center text-sm font-medium text-zinc-200 transition-colors hover:border-purple-500/50"
                 >
-                  Download CV
+                  Resume
                 </a>
               ) : (
                 <button

@@ -45,8 +45,8 @@ export const PERSONAL_INFO = {
   linkedinUrl: null as string | null,
   // Place your photo in public/ (e.g., "/profile.jpg") and set the path below:
   profilePhotoUrl: null as string | null,
-  // Place your resume PDF in public/ (e.g., "/Karthik_Talluri_Resume.pdf") and set the path below:
-  resumePdfUrl: null as string | null,
+  // Place your resume PDF in public/ (e.g., "/Karthik-Talluri-CV.pdf") and set the path below:
+  resumePdfUrl: "/Karthik-Talluri-CV.pdf" as string | null,
 };
 
 export const NAV_ITEMS: NavItem[] = [
