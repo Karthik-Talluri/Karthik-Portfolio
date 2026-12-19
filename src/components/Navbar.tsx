@@ -22,11 +22,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-        scrolled
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled
           ? "border-b border-white/10 bg-[#0b0b0f]/90 backdrop-blur-xl shadow-lg shadow-black/40"
           : "border-b border-transparent bg-[#0b0b0f]/75 backdrop-blur-md"
-      }`}
+        }`}
     >
       <nav
         aria-label="Primary Navigation"

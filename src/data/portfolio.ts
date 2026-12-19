@@ -110,7 +110,7 @@ export const PROJECTS: ProjectItem[] = [
     screenshotSrc: null,
     screenshotLabel: "NearNeed — Screenshot Area (16:9)",
     githubUrl: null,
-    liveUrl: null,
+    liveUrl: "https://near-need.vercel.app/",
   },
   {
     id: "vanguardscore",
@@ -131,7 +131,7 @@ export const PROJECTS: ProjectItem[] = [
     screenshotSrc: null,
     screenshotLabel: "VanguardScore — Screenshot Area (16:9)",
     githubUrl: null,
-    liveUrl: null,
+    liveUrl: "https://vanguard-stocks-frontend.vercel.app/",
   },
 ];
 
