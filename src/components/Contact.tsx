@@ -59,10 +59,10 @@ export function Contact() {
         <Reveal>
           <SectionHeading
             title="Contact Me"
-            description="Reach out using the form below or update the placeholder contact details in src/data/portfolio.ts."
+            description="Send a message using the form below, or add your email, GitHub, and LinkedIn links in src/data/portfolio.ts."
           />
 
-          {/* 2-Column Form Layout (matching template) */}
+          {/* 2-Column Form Layout */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <input
@@ -152,26 +152,64 @@ export function Contact() {
             ) : null}
           </form>
 
-          {/* Compact Placeholder Contact Strip */}
+          {/* Compact Contact Strip (no fake emails or fake URLs) */}
           <div className="mt-10 grid gap-4 rounded-xl border border-white/10 bg-[#14141c] p-5 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex items-center gap-2.5 text-zinc-400">
               <Mail className="h-4 w-4 shrink-0 text-purple-400" />
-              <span className="truncate">{PERSONAL_INFO.emailPlaceholder}</span>
+              {PERSONAL_INFO.email ? (
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}`}
+                  className="truncate text-zinc-200 hover:text-purple-300"
+                >
+                  {PERSONAL_INFO.email}
+                </a>
+              ) : (
+                <span className="truncate text-zinc-500">
+                  Email — Not added yet
+                </span>
+              )}
             </div>
+
             <div className="flex items-center gap-2.5 text-zinc-400">
               <GithubIcon className="h-4 w-4 shrink-0 text-purple-400" />
-              <span className="truncate">{PERSONAL_INFO.githubPlaceholder}</span>
+              {PERSONAL_INFO.githubUrl ? (
+                <a
+                  href={PERSONAL_INFO.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="truncate text-zinc-200 hover:text-purple-300"
+                >
+                  GitHub Profile
+                </a>
+              ) : (
+                <span className="truncate text-zinc-500">
+                  GitHub — Not added yet
+                </span>
+              )}
             </div>
+
             <div className="flex items-center gap-2.5 text-zinc-400">
               <LinkedinIcon className="h-4 w-4 shrink-0 text-purple-400" />
-              <span className="truncate">
-                {PERSONAL_INFO.linkedinPlaceholder}
-              </span>
+              {PERSONAL_INFO.linkedinUrl ? (
+                <a
+                  href={PERSONAL_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="truncate text-zinc-200 hover:text-purple-300"
+                >
+                  LinkedIn Profile
+                </a>
+              ) : (
+                <span className="truncate text-zinc-500">
+                  LinkedIn — Not added yet
+                </span>
+              )}
             </div>
+
             <div className="flex items-center gap-2.5 text-zinc-400">
               <MapPin className="h-4 w-4 shrink-0 text-purple-400" />
-              <span className="truncate">
-                {PERSONAL_INFO.locationPlaceholder}
+              <span className="truncate text-zinc-200">
+                {PERSONAL_INFO.location}
               </span>
             </div>
           </div>

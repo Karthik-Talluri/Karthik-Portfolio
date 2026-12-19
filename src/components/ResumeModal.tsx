@@ -56,7 +56,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           A resume PDF has not been attached yet. To enable direct PDF downloads,
           place your resume file in the project&apos;s{" "}
           <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-purple-300">
-            public{PERSONAL_INFO.resumePlaceholderPath}
+            public{PERSONAL_INFO.resumePdfUrl ?? "/Karthik_Talluri_Resume.pdf"}
           </code>{" "}
           directory and update the link target.
         </p>

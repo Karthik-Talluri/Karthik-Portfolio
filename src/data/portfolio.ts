@@ -17,17 +17,19 @@ export interface ProjectItem {
   highlights: string[];
   techNote: string;
   technologies: { label: string; isPlaceholder?: boolean }[];
+  screenshotSrc: string | null;
   screenshotLabel: string;
   githubUrl: string | null;
   liveUrl: string | null;
 }
 
-export interface CertificationPlaceholder {
+export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
   date: string;
   credentialId: string;
+  credentialUrl?: string | null;
 }
 
 export const PERSONAL_INFO = {
@@ -36,11 +38,15 @@ export const PERSONAL_INFO = {
   specialisation: "Artificial Intelligence and Machine Learning",
   university: "VEL Tech University",
   expectedGraduation: "2027",
-  locationPlaceholder: "Chennai, Tamil Nadu",
-  emailPlaceholder: "karthik.talluri@example.com (Placeholder)",
-  githubPlaceholder: "https://github.com/your-username (Placeholder)",
-  linkedinPlaceholder: "https://linkedin.com/in/your-profile (Placeholder)",
-  resumePlaceholderPath: "/Karthik_Talluri_Resume.pdf",
+  location: "Chennai, Tamil Nadu",
+  // Add your real contact details below when ready (leave as null until then):
+  email: null as string | null,
+  githubUrl: null as string | null,
+  linkedinUrl: null as string | null,
+  // Place your photo in public/ (e.g., "/profile.jpg") and set the path below:
+  profilePhotoUrl: null as string | null,
+  // Place your resume PDF in public/ (e.g., "/Karthik_Talluri_Resume.pdf") and set the path below:
+  resumePdfUrl: null as string | null,
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -97,14 +103,12 @@ export const PROJECTS: ProjectItem[] = [
       "Compare prices and check product availability",
     ],
     techNote:
-      "Technology stack details are left as placeholders so you can add your exact frameworks, APIs, and databases.",
+      "Technology stack details can be added here when ready.",
     technologies: [
-      { label: "Frontend Placeholder", isPlaceholder: true },
-      { label: "Backend / API Placeholder", isPlaceholder: true },
-      { label: "Database Placeholder", isPlaceholder: true },
-      { label: "Location Services Placeholder", isPlaceholder: true },
+      { label: "Tech Stack Pending", isPlaceholder: true },
     ],
-    screenshotLabel: "NearNeed — Screenshot Placeholder (16:9)",
+    screenshotSrc: null,
+    screenshotLabel: "NearNeed — Screenshot Area (16:9)",
     githubUrl: null,
     liveUrl: null,
   },
@@ -120,39 +124,16 @@ export const PROJECTS: ProjectItem[] = [
       "Futures and options features",
     ],
     techNote:
-      "Technology stack details are left as placeholders so you can specify your exact stack and market data integrations.",
+      "Technology stack details can be added here when ready.",
     technologies: [
-      { label: "Frontend Placeholder", isPlaceholder: true },
-      { label: "Trading Engine / API Placeholder", isPlaceholder: true },
-      { label: "Database Placeholder", isPlaceholder: true },
-      { label: "Market Data Placeholder", isPlaceholder: true },
+      { label: "Tech Stack Pending", isPlaceholder: true },
     ],
-    screenshotLabel: "VanguardScore — Screenshot Placeholder (16:9)",
+    screenshotSrc: null,
+    screenshotLabel: "VanguardScore — Screenshot Area (16:9)",
     githubUrl: null,
     liveUrl: null,
   },
 ];
 
-export const CERTIFICATIONS: CertificationPlaceholder[] = [
-  {
-    id: "cert-1",
-    title: "Certification Title Placeholder",
-    issuer: "Issuing Organization Placeholder",
-    date: "Issue Date Placeholder",
-    credentialId: "Credential ID / URL Placeholder",
-  },
-  {
-    id: "cert-2",
-    title: "Certification Title Placeholder",
-    issuer: "Issuing Organization Placeholder",
-    date: "Issue Date Placeholder",
-    credentialId: "Credential ID / URL Placeholder",
-  },
-  {
-    id: "cert-3",
-    title: "Certification Title Placeholder",
-    issuer: "Issuing Organization Placeholder",
-    date: "Issue Date Placeholder",
-    credentialId: "Credential ID / URL Placeholder",
-  },
-];
+// Add your verified certifications here when ready:
+export const CERTIFICATIONS: CertificationItem[] = [];

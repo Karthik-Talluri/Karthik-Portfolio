@@ -3,11 +3,9 @@
 import { ArrowUp, Mail, MapPin, FileText } from "lucide-react";
 import { NAV_ITEMS, PERSONAL_INFO } from "@/data/portfolio";
 
-interface FooterProps {
-  onOpenResume: () => void;
-}
+export function Footer() {
+  const hasResume = Boolean(PERSONAL_INFO.resumePdfUrl);
 
-export function Footer({ onOpenResume }: FooterProps) {
   return (
     <footer className="mt-auto border-t border-white/10 bg-[#08080c]">
       <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6 lg:px-8">
@@ -33,25 +31,40 @@ export function Footer({ onOpenResume }: FooterProps) {
               {item.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 transition-colors hover:text-purple-200 sm:text-sm"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            Resume (PDF)
-          </button>
+          {hasResume && PERSONAL_INFO.resumePdfUrl ? (
+            <a
+              href={PERSONAL_INFO.resumePdfUrl}
+              download
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-300 transition-colors hover:text-purple-200 sm:text-sm"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Download CV
+            </a>
+          ) : (
+            <span
+              title="Resume PDF not added yet"
+              className="inline-flex cursor-not-allowed items-center gap-1.5 text-xs font-medium text-zinc-500 sm:text-sm"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              Resume (Soon)
+            </span>
+          )}
         </div>
 
         {/* Contact Summary Row */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400">
-          <span className="inline-flex items-center gap-2">
-            <Mail className="h-3.5 w-3.5 text-purple-400" />
-            {PERSONAL_INFO.emailPlaceholder}
-          </span>
+          {PERSONAL_INFO.email ? (
+            <a
+              href={`mailto:${PERSONAL_INFO.email}`}
+              className="inline-flex items-center gap-2 hover:text-purple-300"
+            >
+              <Mail className="h-3.5 w-3.5 text-purple-400" />
+              {PERSONAL_INFO.email}
+            </a>
+          ) : null}
           <span className="inline-flex items-center gap-2">
             <MapPin className="h-3.5 w-3.5 text-purple-400" />
-            {PERSONAL_INFO.locationPlaceholder}
+            {PERSONAL_INFO.location}
           </span>
         </div>
 

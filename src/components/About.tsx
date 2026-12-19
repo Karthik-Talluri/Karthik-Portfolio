@@ -5,11 +5,9 @@ import { PERSONAL_INFO } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-interface AboutProps {
-  onOpenResume?: () => void;
-}
+export function About() {
+  const hasResume = Boolean(PERSONAL_INFO.resumePdfUrl);
 
-export function About({ onOpenResume }: AboutProps) {
   return (
     <section
       id="about"
@@ -23,18 +21,29 @@ export function About({ onOpenResume }: AboutProps) {
           />
 
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* Left Portrait Placeholder Frame (matching template) */}
+            {/* Left Portrait Area */}
             <div className="flex justify-center lg:col-span-5">
-              <div className="flex h-80 w-full max-w-sm flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#15151e] p-6 text-center">
-                <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">
-                  <User className="h-10 w-10" />
-                </div>
-                <p className="text-sm font-semibold text-zinc-200">
-                  Profile Photo Placeholder
-                </p>
-                <p className="mt-1 text-xs text-zinc-500">
-                  {PERSONAL_INFO.name} &middot; {PERSONAL_INFO.university}
-                </p>
+              <div className="flex h-80 w-full max-w-sm flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#15151e] text-center">
+                {PERSONAL_INFO.profilePhotoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={PERSONAL_INFO.profilePhotoUrl}
+                    alt={PERSONAL_INFO.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center p-6">
+                    <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">
+                      <User className="h-10 w-10" />
+                    </div>
+                    <p className="text-sm font-semibold text-zinc-200">
+                      Profile Photo Area
+                    </p>
+                    <p className="mt-1 text-xs text-zinc-500">
+                      {PERSONAL_INFO.name} &middot; {PERSONAL_INFO.university}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -46,7 +55,7 @@ export function About({ onOpenResume }: AboutProps) {
                   <span className="font-semibold text-white">
                     {PERSONAL_INFO.name}
                   </span>
-                  , an undergraduate pursuing{" "}
+                  , an undergraduate student pursuing a{" "}
                   <span className="text-purple-300">
                     {PERSONAL_INFO.degree}
                   </span>{" "}
@@ -58,12 +67,10 @@ export function About({ onOpenResume }: AboutProps) {
                   {PERSONAL_INFO.expectedGraduation}).
                 </p>
                 <p className="text-zinc-400">
-                  <span className="font-medium text-zinc-200">
-                    Bio Placeholder:
-                  </span>{" "}
-                  Add a personal introduction here describing your academic
-                  interests, engineering approach, and the projects you enjoy
-                  building.
+                  Driven by a strong interest in artificial intelligence,
+                  machine learning, and clean user-centered design, I enjoy
+                  combining Python programming with HTML, CSS, and UI/UX
+                  principles to build practical, intuitive web applications.
                 </p>
               </div>
 
@@ -76,21 +83,33 @@ export function About({ onOpenResume }: AboutProps) {
                 </div>
                 <div>
                   <span className="text-zinc-500">Location</span>
-                  <p className="mt-0.5 font-medium text-zinc-400">
-                    {PERSONAL_INFO.locationPlaceholder}
+                  <p className="mt-0.5 font-medium text-zinc-200">
+                    {PERSONAL_INFO.location}
                   </p>
                 </div>
               </div>
 
               <div className="mt-7">
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-600/25 transition-all hover:-translate-y-0.5 hover:bg-purple-500"
-                >
-                  <Download className="h-4 w-4" />
-                  Download CV
-                </button>
+                {hasResume && PERSONAL_INFO.resumePdfUrl ? (
+                  <a
+                    href={PERSONAL_INFO.resumePdfUrl}
+                    download
+                    className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-600/25 transition-all hover:-translate-y-0.5 hover:bg-purple-500"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download CV
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    title="Add your resume PDF in public/ and set resumePdfUrl in src/data/portfolio.ts"
+                    className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg border border-white/15 bg-[#15151e] px-6 py-3 text-sm font-semibold text-zinc-500 opacity-75"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download CV (Coming Soon)
+                  </button>
+                )}
               </div>
             </div>
           </div>

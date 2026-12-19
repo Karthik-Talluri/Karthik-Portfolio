@@ -4,13 +4,10 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PERSONAL_INFO } from "@/data/portfolio";
 
-interface NavbarProps {
-  onOpenResume: () => void;
-}
-
-export function Navbar({ onOpenResume }: NavbarProps) {
+export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const hasResume = Boolean(PERSONAL_INFO.resumePdfUrl);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -63,13 +60,24 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
         {/* Right Primary CTA */}
         <div className="hidden items-center gap-3 lg:flex">
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="rounded-lg border border-white/15 px-3.5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-purple-500/50 hover:text-white"
-          >
-            Resume
-          </button>
+          {hasResume && PERSONAL_INFO.resumePdfUrl ? (
+            <a
+              href={PERSONAL_INFO.resumePdfUrl}
+              download
+              className="rounded-lg border border-white/15 px-3.5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-purple-500/50 hover:text-white"
+            >
+              Resume
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              title="Resume PDF not added yet"
+              className="cursor-not-allowed rounded-lg border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-500 opacity-65"
+            >
+              Resume
+            </button>
+          )}
           <a
             href="#contact"
             className="rounded-lg bg-purple-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-purple-600/25 transition-all hover:bg-purple-500"
@@ -105,16 +113,25 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               </a>
             ))}
             <div className="flex gap-3 pt-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenResume();
-                }}
-                className="flex-1 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-purple-500/50"
-              >
-                Resume (PDF)
-              </button>
+              {hasResume && PERSONAL_INFO.resumePdfUrl ? (
+                <a
+                  href={PERSONAL_INFO.resumePdfUrl}
+                  download
+                  onClick={handleNavClick}
+                  className="flex-1 rounded-lg border border-white/15 px-4 py-2.5 text-center text-sm font-medium text-zinc-200 transition-colors hover:border-purple-500/50"
+                >
+                  Download CV
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  title="Resume PDF not added yet"
+                  className="flex-1 cursor-not-allowed rounded-lg border border-white/10 px-4 py-2.5 text-sm font-medium text-zinc-500 opacity-65"
+                >
+                  Resume (Soon)
+                </button>
+              )}
               <a
                 href="#contact"
                 onClick={handleNavClick}

@@ -40,24 +40,39 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#15151e] transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/45 hover:shadow-2xl hover:shadow-purple-950/25">
-      {/* Screenshot Placeholder Frame */}
+      {/* Screenshot Area */}
       <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#1b1b28] via-[#12121b] to-[#0b0b10]">
-        <div
-          aria-hidden="true"
-          className="bg-grid-pattern absolute inset-0 opacity-60"
-        />
-        <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/15 text-purple-300">
-            <ImageIcon className="h-6 w-6" />
-          </div>
-          <p className="text-sm font-medium text-zinc-200">
-            {project.screenshotLabel}
-          </p>
-          <p className="mt-1 text-xs text-zinc-500">
-            Replace with a project screenshot in{" "}
-            <code className="font-mono text-purple-300/80">public/</code>
-          </p>
-        </div>
+        {project.screenshotSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={project.screenshotSrc}
+            alt={`${project.title} screenshot`}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <>
+            <div
+              aria-hidden="true"
+              className="bg-grid-pattern absolute inset-0 opacity-60"
+            />
+            <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/15 text-purple-300">
+                <ImageIcon className="h-6 w-6" />
+              </div>
+              <p className="text-sm font-medium text-zinc-200">
+                {project.screenshotLabel}
+              </p>
+              <p className="mt-1 text-xs text-zinc-500">
+                Add a screenshot in{" "}
+                <code className="font-mono text-purple-300/80">public/</code>{" "}
+                and set{" "}
+                <code className="font-mono text-purple-300/80">
+                  screenshotSrc
+                </code>
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Card Body */}
