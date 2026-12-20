@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp, Mail, MapPin, FileText } from "lucide-react";
 import { NAV_ITEMS, PERSONAL_INFO } from "@/data/portfolio";
 
@@ -10,26 +11,26 @@ export function Footer() {
     <footer className="mt-auto border-t border-white/10 bg-[#08080c]">
       <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6 lg:px-8">
         {/* Centered Logo */}
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           className="inline-flex items-center gap-2 text-lg font-bold text-purple-400"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-500/40 bg-purple-500/15 font-mono text-sm font-bold text-purple-300">
             KT
           </span>
           <span className="text-white">{PERSONAL_INFO.name}</span>
-        </a>
+        </Link>
 
         {/* Centered Navigation Links */}
         <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-xs font-medium text-zinc-400 transition-colors hover:text-purple-400 sm:text-sm"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           {hasResume && PERSONAL_INFO.resumePdfUrl ? (
             <a
@@ -74,13 +75,13 @@ export function Footer() {
             &copy; 2026 {PERSONAL_INFO.name} &middot; {PERSONAL_INFO.university}
           </p>
 
-          <a
-            href="#home"
+          <Link
+            href="/#home"
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-purple-500/40 hover:text-white"
           >
             Back to top
             <ArrowUp className="h-3.5 w-3.5 text-purple-400" />
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

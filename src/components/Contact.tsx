@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, MapPin, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -36,18 +38,88 @@ export function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [subject, setSubject] = useState("General Inquiry");
+  const [inquiryType, setInquiryType] = useState("General Inquiry");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
-    setName("");
-    setEmail("");
-    setPhone("");
-    setMessage("");
+    if (isSubmitting) return;
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName) {
+      setStatusMessage({ type: "error", text: "Please enter your name." });
+      return;
+    }
+
+    if (!trimmedEmail || !EMAIL_REGEX.test(trimmedEmail)) {
+      setStatusMessage({
+        type: "error",
+        text: "Please enter a valid email address.",
+      });
+      return;
+    }
+
+    if (!trimmedMessage) {
+      setStatusMessage({ type: "error", text: "Please enter a message." });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatusMessage(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          phone: trimmedPhone,
+          inquiryType,
+          message: trimmedMessage,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setStatusMessage({
+          type: "error",
+          text:
+            data.error || "Unable to send your message. Please try again later.",
+        });
+        return;
+      }
+
+      setStatusMessage({
+        type: "success",
+        text: data.message || "Your message has been sent successfully!",
+      });
+      setName("");
+      setEmail("");
+      setPhone("");
+      setInquiryType("General Inquiry");
+      setMessage("");
+    } catch {
+      setStatusMessage({
+        type: "error",
+        text: "Network error while sending your message. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -59,49 +131,53 @@ export function Contact() {
         <Reveal>
           <SectionHeading
             title="Contact Me"
-            description="Send a message using the form below, or add your email, GitHub, and LinkedIn links in src/data/portfolio.ts."
+            description="Send a message using the form below or connect via my contact links."
           />
 
           {/* 2-Column Form Layout */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <input
                 type="text"
                 required
                 aria-label="Name"
+                disabled={isSubmitting}
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
-                  if (submitted) setSubmitted(false);
+                  if (statusMessage) setStatusMessage(null);
                 }}
-                placeholder="Name"
-                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+                placeholder="Name *"
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none disabled:opacity-60"
               />
               <input
                 type="email"
                 required
                 aria-label="Email"
+                disabled={isSubmitting}
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
-                  if (submitted) setSubmitted(false);
+                  if (statusMessage) setStatusMessage(null);
                 }}
-                placeholder="Email"
-                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+                placeholder="Email *"
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none disabled:opacity-60"
               />
               <input
-                type="text"
+                type="tel"
                 aria-label="Phone Number"
+                disabled={isSubmitting}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone Number (Optional)"
-                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none disabled:opacity-60"
               />
               <select
-                aria-label="Topic"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-zinc-300 transition-colors focus:border-purple-500 focus:outline-none"
+                aria-label="Inquiry Type"
+                disabled={isSubmitting}
+                value={inquiryType}
+                onChange={(e) => setInquiryType(e.target.value)}
+                className="w-full rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-zinc-300 transition-colors focus:border-purple-500 focus:outline-none disabled:opacity-60"
               >
                 <option value="General Inquiry">General Inquiry</option>
                 <option value="Project Collaboration">
@@ -116,50 +192,64 @@ export function Contact() {
             <textarea
               rows={5}
               required
-              aria-label="Project Details or Message"
+              aria-label="Message"
+              disabled={isSubmitting}
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value);
-                if (submitted) setSubmitted(false);
+                if (statusMessage) setStatusMessage(null);
               }}
-              placeholder="Write your message..."
-              className="w-full resize-none rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none"
+              placeholder="Write your message... *"
+              className="w-full resize-none rounded-lg border border-white/10 bg-[#15151e] px-4 py-3.5 text-sm text-white placeholder-zinc-500 transition-colors focus:border-purple-500 focus:outline-none disabled:opacity-60"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <span className="text-xs text-zinc-500">
-                Frontend demo form — connect an API route or email service.
+                * Required fields
               </span>
               <button
                 type="submit"
-                className="rounded-lg border border-white/20 bg-transparent px-8 py-2.5 text-sm font-semibold text-white transition-colors hover:border-purple-500 hover:bg-purple-600"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-transparent px-8 py-2.5 text-sm font-semibold text-white transition-colors hover:border-purple-500 hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  "Send"
+                )}
               </button>
             </div>
 
-            {submitted ? (
+            {statusMessage ? (
               <div
                 role="status"
-                className="flex items-center gap-2.5 rounded-xl border border-purple-500/30 bg-purple-500/10 px-4 py-3 text-sm text-purple-200"
+                className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm ${
+                  statusMessage.type === "success"
+                    ? "border-purple-500/30 bg-purple-500/10 text-purple-200"
+                    : "border-red-500/30 bg-red-500/10 text-red-200"
+                }`}
               >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-purple-400" />
-                <span>
-                  Message captured in preview mode. Connect a backend endpoint
-                  to deliver emails.
-                </span>
+                {statusMessage.type === "success" ? (
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-purple-400" />
+                ) : (
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+                )}
+                <span>{statusMessage.text}</span>
               </div>
             ) : null}
           </form>
 
-          {/* Compact Contact Strip (no fake emails or fake URLs) */}
+          {/* Compact Contact Strip */}
           <div className="mt-10 grid gap-4 rounded-xl border border-white/10 bg-[#14141c] p-5 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex items-center gap-2.5 text-zinc-400">
               <Mail className="h-4 w-4 shrink-0 text-purple-400" />
               {PERSONAL_INFO.email ? (
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
-                  className="truncate text-zinc-200 hover:text-purple-300"
+                  className="truncate text-zinc-200 transition-colors hover:text-purple-300"
                 >
                   {PERSONAL_INFO.email}
                 </a>
@@ -177,7 +267,7 @@ export function Contact() {
                   href={PERSONAL_INFO.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="truncate text-zinc-200 hover:text-purple-300"
+                  className="truncate text-zinc-200 transition-colors hover:text-purple-300"
                 >
                   GitHub Profile
                 </a>
@@ -195,7 +285,7 @@ export function Contact() {
                   href={PERSONAL_INFO.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="truncate text-zinc-200 hover:text-purple-300"
+                  className="truncate text-zinc-200 transition-colors hover:text-purple-300"
                 >
                   LinkedIn Profile
                 </a>

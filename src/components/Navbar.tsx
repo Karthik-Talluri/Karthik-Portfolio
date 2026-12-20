@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PERSONAL_INFO } from "@/data/portfolio";
 
@@ -32,8 +33,8 @@ export function Navbar() {
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
       >
         {/* Left Logo */}
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           className="group inline-flex items-center gap-2 text-lg font-bold tracking-tight text-purple-400 transition-colors hover:text-purple-300"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-purple-500/40 bg-purple-500/15 font-mono text-sm font-bold text-purple-300">
@@ -42,18 +43,18 @@ export function Navbar() {
           <span className="hidden text-sm font-semibold text-white sm:inline">
             {PERSONAL_INFO.name}
           </span>
-        </a>
+        </Link>
 
         {/* Center Nav Links */}
         <div className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-purple-400"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -78,12 +79,12 @@ export function Navbar() {
               Resume
             </button>
           )}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="rounded-lg bg-purple-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-purple-600/25 transition-all hover:bg-purple-500"
           >
             Hire Me
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -103,14 +104,14 @@ export function Navbar() {
         <div className="border-t border-white/10 bg-[#0e0e14]/95 px-4 pt-3 pb-5 backdrop-blur-xl lg:hidden">
           <div className="flex flex-col space-y-1">
             {NAV_ITEMS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={handleNavClick}
                 className="rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-purple-400"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="flex gap-3 pt-3">
               {hasResume && PERSONAL_INFO.resumePdfUrl ? (
