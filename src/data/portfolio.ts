@@ -32,6 +32,10 @@ export interface ProjectItem {
   proposedSolution: string;
   howItWorks: string[];
   detailedFeatures: ProjectFeatureDetail[];
+  architectureFlow?: string;
+  challengesList?: string[];
+  testingList?: string[];
+  futureEnhancements?: string[];
   developmentChallengesNote: string | null;
 }
 
@@ -106,18 +110,28 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "nearneed",
     title: "NearNeed",
-    tagline: "Nearby Product-Finding Platform",
+    tagline: "Nearby Product Discovery & Reservation Platform",
     description:
-      "NearNeed is a nearby product finder that helps users search for products, discover nearby stores, compare prices and check product availability.",
+      "NearNeed is a full-stack web application that helps customers search for products in nearby physical stores, compare prices and stock availability, and reserve products for pickup.",
     highlights: [
-      "Product search and nearby store discovery",
-      "Price and availability comparison",
-      "Reservation workflow with customer, store owner and admin roles",
+      "Product search & nearby store discovery with price and stock details",
+      "Authenticated customer product reservations & cancellation workflow",
+      "Store-owner product, inventory & reservation management via Next.js + Prisma",
     ],
-    techNote:
-      "Technology stack details can be added from your NearNeed repository.",
+    techNote: "Full-stack technologies used in NearNeed:",
     technologies: [
-      { label: "Tech Stack Pending", isPlaceholder: true },
+      { label: "Next.js" },
+      { label: "React" },
+      { label: "TypeScript" },
+      { label: "Tailwind CSS" },
+      { label: "Node.js" },
+      { label: "REST APIs" },
+      { label: "PostgreSQL" },
+      { label: "Supabase" },
+      { label: "Prisma ORM" },
+      { label: "Google Antigravity AI" },
+      { label: "Git & GitHub" },
+      { label: "Vercel" },
     ],
     screenshotSrc: null,
     screenshotLabel: "NearNeed — Screenshot Area (16:9)",
@@ -125,44 +139,70 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: null,
     liveUrl: "https://near-need.vercel.app/",
     introduction:
-      "NearNeed is a nearby product finder that helps users search for products, discover nearby stores, compare prices and check product availability.",
+      "NearNeed is a full-stack web application designed to help customers find products and accessories available in nearby physical stores. Instead of visiting multiple shops or contacting different store owners to check availability, customers can search online, discover nearby stores, compare prices and stock information, and reserve products for pickup.",
     problemStatement:
-      "Shoppers looking for specific items often do not know which nearby stores currently have the product in stock or how prices compare across local sellers before visiting in person.",
+      "Customers often visit multiple shops without knowing which nearby stores have an item in stock, struggle to compare local prices, waste time calling stores, and face uncertainty about whether a product will still be available when they arrive. Small local retailers also lack a convenient digital platform to showcase inventory and manage reservations.",
     proposedSolution:
-      "NearNeed brings local store listings, product pricing, real-time availability checks, and reservation workflows together into a single platform serving customers, store owners, and administrators.",
+      "NearNeed connects customers and local retailers through a centralized digital marketplace featuring product search, nearby store discovery, price and availability details, customer reservations, and store-owner product, inventory, and reservation management.",
     howItWorks: [
-      "Customers search for a product and discover nearby stores carrying the requested item.",
-      "Users compare prices, check product availability, and view store and product information.",
-      "Customers can reserve available items through the reservation workflow while store owners manage listings and admins oversee the platform.",
+      "Customers search for a product by name or keyword; backend API routes query matching records from PostgreSQL via Prisma ORM.",
+      "Users explore nearby stores offering the product, compare prices and stock quantities, and inspect store and product details.",
+      "Authenticated customers reserve available items for pickup (or cancel eligible reservations with safe stock restoration), while store owners manage products, inventory, and reservation statuses.",
     ],
     detailedFeatures: [
       {
-        title: "Customer, Store Owner & Admin Roles",
+        title: "Customer, Store Owner & Platform Roles",
         description:
-          "Role-based workflows supporting shoppers searching for items, store owners managing store and product information, and administrators overseeing platform operations.",
+          "Supports customers searching and reserving products, store owners managing listings, stock, and reservations with server-side ownership checks, and an admin role concept for platform-level management.",
       },
       {
         title: "Product Search & Nearby Store Discovery",
         description:
-          "Enables users to search for products and discover nearby stores carrying what they need.",
+          "Search API processes product keywords against the PostgreSQL database to surface matching products and the local stores carrying them.",
       },
       {
         title: "Price & Availability Comparison",
         description:
-          "Lets users compare prices across local stores and check whether products are currently in stock.",
+          "Presents clear product prices and stock quantities across local stores so customers can compare options before visiting.",
       },
       {
-        title: "Store & Product Information",
+        title: "Store & Product Management",
         description:
-          "Displays structured store details alongside product listings so shoppers have clear information before visiting.",
+          "Store owners can add products, update prices and stock quantities, activate or deactivate listings, and remove active listings while preserving historical records.",
       },
       {
-        title: "Reservation Workflow",
+        title: "Reservation & Cancellation Workflow",
         description:
-          "Supports reserving products from nearby stores to streamline local pickup.",
+          "Validates product availability during reservation creation, updates inventory consistently, and restores stock on eligible cancellations while protecting against duplicate stock restoration.",
+      },
+      {
+        title: "Full-Stack Architecture & Hosting",
+        description:
+          "Built with a Next.js and React frontend, Next.js REST API routes, Prisma ORM over Supabase PostgreSQL, and deployed on Vercel.",
       },
     ],
-    developmentChallengesNote: null,
+    architectureFlow:
+      "User → Next.js / React Interface → Backend API → Prisma ORM → PostgreSQL Database → Backend Response → User Interface",
+    testingList: [
+      "TypeScript checks & production build verification",
+      "Product search API testing",
+      "Authentication, authorization & store-owner access validation",
+      "Product management, reservation creation/cancellation & inventory consistency checks",
+    ],
+    challengesList: [
+      "Connecting the Next.js frontend cleanly with REST backend APIs",
+      "Integrating PostgreSQL through Prisma ORM and maintaining inventory consistency during reservations",
+      "Handling reservation cancellations safely without duplicate stock restoration",
+      "Implementing authentication, store-ownership access control, and Vercel + Supabase deployment",
+    ],
+    futureEnhancements: [
+      "Interactive nearby-store maps & distance-based store discovery",
+      "Product recommendations, store ratings, and customer reviews",
+      "Online payment integration & real-time inventory updates",
+      "Reservation status notifications & advanced store-owner analytics",
+    ],
+    developmentChallengesNote:
+      "Developed using Google Antigravity AI for AI-assisted planning, component generation, API implementation, database integration, debugging, and build validation.",
   },
   {
     id: "vanguardscore",

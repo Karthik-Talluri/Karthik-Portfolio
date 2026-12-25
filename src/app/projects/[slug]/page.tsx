@@ -162,6 +162,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   </div>
                 ))}
               </div>
+
+              {project.architectureFlow ? (
+                <div className="mt-6 rounded-2xl border border-purple-500/20 bg-[#15151e] p-5">
+                  <p className="text-xs font-semibold tracking-wider text-purple-400 uppercase">
+                    Application Request Flow
+                  </p>
+                  <p className="mt-2 font-mono text-xs leading-relaxed text-zinc-200 sm:text-sm">
+                    {project.architectureFlow}
+                  </p>
+                </div>
+              ) : null}
             </Reveal>
           </div>
         </section>
@@ -248,8 +259,58 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       added here from the {project.title} repository.
                     </p>
                   )}
+
+                  {project.challengesList && project.challengesList.length > 0 ? (
+                    <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-zinc-300 sm:text-sm">
+                      {project.challengesList.map((challenge) => (
+                        <li key={challenge} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-purple-400" />
+                          <span>{challenge}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               </div>
+
+              {(project.testingList && project.testingList.length > 0) ||
+              (project.futureEnhancements &&
+                project.futureEnhancements.length > 0) ? (
+                <div className="mt-6 grid gap-6 md:grid-cols-2">
+                  {project.testingList && project.testingList.length > 0 ? (
+                    <div className="rounded-2xl border border-white/10 bg-[#15151e] p-6 sm:p-8">
+                      <h3 className="text-base font-bold text-white">
+                        Testing &amp; Validation
+                      </h3>
+                      <ul className="mt-4 space-y-2 text-sm text-zinc-300">
+                        {project.testingList.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-purple-400" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {project.futureEnhancements &&
+                  project.futureEnhancements.length > 0 ? (
+                    <div className="rounded-2xl border border-white/10 bg-[#15151e] p-6 sm:p-8">
+                      <h3 className="text-base font-bold text-white">
+                        Future Enhancements
+                      </h3>
+                      <ul className="mt-4 space-y-2 text-sm text-zinc-300">
+                        {project.futureEnhancements.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-purple-400" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
             </Reveal>
           </div>
         </section>
